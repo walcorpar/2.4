@@ -1,0 +1,107 @@
+/* --- ANIMACIÓN DE ENTRADA (MOVIMIENTO AL CARGAR) --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px); /* Empieza 30px abajo */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);    /* Termina en su posición original */
+  }
+}
+
+/* --- ESTILOS BASE (MOBILE FIRST) --- */
+.gallery-card {
+  /* Se aplica la animación al cargar el sitio */
+  animation: fadeInUp 0.8s ease-out forwards; 
+  margin-bottom: 1.5rem;
+  opacity: 0; /* Se mantiene oculto hasta que inicia la animación */
+}
+
+/* Retraso opcional para que las imágenes carguen una tras otra */
+.gallery-card:nth-child(1) { animation-delay: 0.1s; }
+.gallery-card:nth-child(2) { animation-delay: 0.3s; }
+.gallery-card:nth-child(3) { animation-delay: 0.5s; }
+
+/* --- RESTRICCIONES DE MEDIA QUERY PARA ESCRITORIO --- */
+@media (min-width: 768px) {
+  /* En escritorio mantenemos el efecto de blanco y negro solicitado */
+  .gallery-card img {
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+  }
+
+  .gallery-card:hover img {
+    filter: grayscale(0%);
+  }
+}
+
+/* --- ESTILOS BASE (MOBILE: < 768px) --- */
+
+.layout-grid {
+  display: grid;
+  /* En móvil el menú (sidebar) queda arriba según requerimiento 1.1 */
+  grid-template-areas:
+    "sidebar"
+    "header"
+    "main"
+    "footer";
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.layout-sidebar { grid-area: sidebar; background-color: #D4C9C3; padding: 1rem; }
+.layout-header  { grid-area: header; padding: 2rem 1rem; color: white; background: #4A2C2A; }
+.layout-main    { grid-area: main; padding: 1rem; }
+.layout-footer  { 
+    grid-area: footer; 
+    background-color: #4A2C2A; 
+    color: white; 
+    padding: 2rem; 
+    text-align: center;
+    display: flex; /* Flexbox para el footer según requerimiento 4.1 */
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Animación para móvil: Las imágenes cambian de tamaño suavemente */
+.gallery-card {
+    transition: transform 0.5s ease; /* Requerimiento 3 [cite: 95] */
+    margin-bottom: 1.5rem;
+    width: 100%; /* Ocupan todo el ancho en móvil */
+}
+
+.gallery-card img {
+    width: 100%;
+    height: auto;
+}
+
+/* --- MEDIA QUERY (DESKTOP: > 768px) --- */
+
+@media (min-width: 768px) {
+    .layout-grid {
+        grid-template-areas:
+          "sidebar header"
+          "sidebar main"
+          "sidebar footer";
+        grid-template-columns: 250px 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    /* Animación Escritorio: Blanco y negro a color [cite: 98] */
+    .gallery-card img {
+        filter: grayscale(100%); /* Requerimiento 3.1 [cite: 98] */
+        transition: filter 0.5s ease, transform 0.3s ease;
+    }
+
+    .gallery-card:hover img {
+        filter: grayscale(0%); /* Cambia a color al pasar el mouse */
+        transform: scale(1.05); /* Ligero zoom para atractivo visual */
+    }
+}
